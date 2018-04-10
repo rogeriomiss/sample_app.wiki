@@ -76,15 +76,16 @@ Undo the changes of the exercise
 # Exercises 5.3.4
 1. In the footer partial, change about_path to contact_path and verify that the tests catch the error.
 ```
-both tests passed without errors
-
->> rails test:integration
-Finished in 0.56706s
-1 tests, 5 assertions, 0 failures, 0 errors, 0 skips
-
 >> rails test
-Finished in 0.51912s
-5 tests, 13 assertions, 0 failures, 0 errors, 0 skips
+# Running:
+
+........FF
+
+Failure:
+SiteLayoutTest#test_layout_links [/home/rogerio/Documentos/DW5/workspace/sample_app/test/integration/site_layout_test.rb:10]:
+Expected at least 1 element matching "a[href="/about"]", found 0..
+Expected 0 to be >= 1.
+
 ```
 2. It’s convenient to use the full_title helper in the tests by including the Application helper into the test helper, as shown in Listing 5.35. We can then test for the right title using code like Listing 5.36. This is brittle, though, because now any typo in the base title (such as “Ruby on Rails Tutoial”) won’t be caught by the test suite. Fix this problem by writing a direct test of the full_title helper, which involves creating a file to test the application helper and then filling in the code indicated with FILL_IN in Listing 5.37. (Listing 5.37 uses assert_equal <expected>, <actual>, which verifies that the expected result matches the actual value when compared with the == operator.)
 ```
@@ -98,27 +99,50 @@ changed the route in the test
 2. The route in the previous exercise doesn’t yet exist, so confirm that the tests are now red. (This is intended to help us get comfortable with the red/green flow of Test Driven Development (TDD, Box 3.3); we’ll get the tests back to green in Section 5.4.2.)
 ```
 >> test before creating the route
-Finished in 0.53279s
-6 tests, 13 assertions, 0 failures, 1 errors, 0 skips
+# Running:
 
->> test before creating the route
-Finished in 0.53074s
-6 tests, 14 assertions, 0 failures, 0 errors, 0 skips
+..........EE
+
+Error:
+UsersControllerTest#test_should_get_new:
+NameError: undefined local variable or method `signup_path' for #<UsersControllerTest:0x005636f357d160>
+    test/controllers/users_controller_test.rb:6:in `block in <class:UsersControllerTest>'
+
 ```
 # Exercises 5.4.2
 1. If you didn’t solve the exercise in Section 5.4.1.1, change the test in Listing 5.41 to use the named route signup_path. Because of the route defined in Listing 5.43, this test should initially be green.
 ```
 >> rails test
-Finished in 0.55584s
-6 tests, 14 assertions, 0 failures, 0 errors, 0 skips
+# Running:
+
+............
+
+Finished in 0.305959s, 19.6105 runs/s, 45.7578 assertions/s.
+
+6 runs, 14 assertions, 0 failures, 0 errors, 0 skips
+
 ```
 2. In order to verify the correctness of the test in the previous exercise, comment out the signup route to get to red, then uncomment to get to green.
 ```
 >> rails test
-Finished in 0.60621s
-6 tests, 6 assertions, 0 failures, 3 errors, 0 skips
+# Running:
+
+EE
+
+Error:
+SiteLayoutTest#test_layout_links:
+ActionView::Template::Error: undefined local variable or method `signup_path' for #<#<Class:0x0055c0d10a0d60>:0x0055c0d108a2e0>
+    app/views/static_pages/home.html.erb:10:in `_app_views_static_pages_home_html_erb__1359937867778929829_47143314590940'
+    test/integration/site_layout_test.rb:6:in `block in <class:SiteLayoutTest>'
 ```
 3. In the integration test from Listing 5.32, add code to visit the signup page using the get method and verify that the resulting page title is correct. Hint: Use the full_title helper as in Listing 5.36.
 ```
-is correct
+# Running:
+
+..
+
+Finished in 0.285727s, 3.4998 runs/s, 20.9991 assertions/s.
+
+1 runs, 6 assertions, 0 failures, 0 errors, 0 skips
+
 ```
